@@ -1,0 +1,68 @@
+# IFTA Q4 2026 & Q1 2027 Fuel Tax + Cost-Per-Mile Calculator
+
+> 100% browser-local IFTA quarterly fuel tax calculator and 58-jurisdiction official rate directory (48 US states + 10 Canadian provinces) sourced directly from IFTA, Inc. (iftach.org) on 2026-12-28. Includes Kentucky & Virginia surcharge logic, owner-operator cost-per-mile math, and 1-click CSV quarterly worksheet export. Not tax, accounting, or legal advice.
+
+Calculator: https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/
+Master 58-Jurisdiction Rate Matrix: https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/
+Official Data Authority: https://www.iftach.org/taxmatrix4/Taxmatrix.php
+1Q2027 Exchange Rate Notice: Pending official IFTA 1Q2027 exchange rate (Canadian 1Q2027 rates listed strictly in CAD/L).
+
+## All 58 US & Canadian IFTA Jurisdiction Rate Pages
+- [Alabama (AL) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/alabama.html): Q4 2026 Diesel $0.3100/gal (C$0.1149/L); Q1 2027 Diesel $0.3100/gal (N/A); Surcharge None ($0.0000).
+- [Alberta (AB) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/alberta.html): Q4 2026 Diesel $0.0000/gal (Tax Relief) (C$0.0000/L (Tax Relief)); Q1 2027 Diesel $0.0000/gal (Tax Relief) (C$0.0000/L (Tax Relief)); Surcharge None ($0.0000).
+- [Arizona (AZ) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/arizona.html): Q4 2026 Diesel $0.2600/gal (C$0.0963/L); Q1 2027 Diesel $0.2600/gal (N/A); Surcharge None ($0.0000).
+- [Arkansas (AR) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/arkansas.html): Q4 2026 Diesel $0.2850/gal (C$0.1056/L); Q1 2027 Diesel $0.2850/gal (N/A); Surcharge None ($0.0000).
+- [British Columbia (BC) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/british-columbia.html): Q4 2026 Diesel $0.4049/gal (C$0.1500/L); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (C$0.1500/L); Surcharge None ($0.0000).
+- [California (CA) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/california.html): Q4 2026 Diesel $0.9790/gal (C$0.3628/L); Q1 2027 Diesel $0.9790/gal (N/A); Surcharge None ($0.0000).
+- [Colorado (CO) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/colorado.html): Q4 2026 Diesel $0.3350/gal (C$0.1241/L); Q1 2027 Diesel $0.3350/gal (N/A); Surcharge None ($0.0000).
+- [Connecticut (CT) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/connecticut.html): Q4 2026 Diesel $0.4990/gal (C$0.1848/L); Q1 2027 Diesel $0.4990/gal (N/A); Surcharge None ($0.0000).
+- [Delaware (DE) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/delaware.html): Q4 2026 Diesel $0.2200/gal (C$0.0815/L); Q1 2027 Diesel $0.2200/gal (N/A); Surcharge None ($0.0000).
+- [Florida (FL) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/florida.html): Q4 2026 Diesel $0.4097/gal (C$0.1517/L); Q1 2027 Diesel $0.4097/gal (N/A); Surcharge None ($0.0000).
+- [Georgia (GA) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/georgia.html): Q4 2026 Diesel $0.3730/gal (C$0.1381/L); Q1 2027 Diesel $0.3730/gal (N/A); Surcharge None ($0.0000).
+- [Idaho (ID) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/idaho.html): Q4 2026 Diesel $0.3200/gal (C$0.1185/L); Q1 2027 Diesel $0.3200/gal (N/A); Surcharge None ($0.0000).
+- [Illinois (IL) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/illinois.html): Q4 2026 Diesel $0.7380/gal (C$0.2735/L); Q1 2027 Diesel $0.7380/gal (N/A); Surcharge None ($0.0000).
+- [Indiana (IN) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/indiana.html): Q4 2026 Diesel $0.6300/gal (C$0.2333/L); Q1 2027 Diesel $0.6300/gal (N/A); Surcharge None ($0.0000).
+- [Iowa (IA) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/iowa.html): Q4 2026 Diesel $0.3250/gal (C$0.1205/L); Q1 2027 Diesel $0.3250/gal (N/A); Surcharge None ($0.0000).
+- [Kansas (KS) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/kansas.html): Q4 2026 Diesel $0.2600/gal (C$0.0963/L); Q1 2027 Diesel $0.2600/gal (N/A); Surcharge None ($0.0000).
+- [Kentucky (KY) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/kentucky.html): Q4 2026 Diesel $0.2200/gal (C$0.0815/L); Q1 2027 Diesel $0.2200/gal (N/A); Surcharge $0.1050/gal.
+- [Louisiana (LA) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/louisiana.html): Q4 2026 Diesel $0.2000/gal (C$0.0740/L); Q1 2027 Diesel $0.2000/gal (N/A); Surcharge None ($0.0000).
+- [Maine (ME) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/maine.html): Q4 2026 Diesel $0.3120/gal (C$0.1156/L); Q1 2027 Diesel $0.3120/gal (N/A); Surcharge None ($0.0000).
+- [Manitoba (MB) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/manitoba.html): Q4 2026 Diesel $0.3374/gal (C$0.1250/L); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (C$0.1250/L); Surcharge None ($0.0000).
+- [Maryland (MD) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/maryland.html): Q4 2026 Diesel $0.4745/gal (C$0.1759/L); Q1 2027 Diesel $0.4745/gal (N/A); Surcharge None ($0.0000).
+- [Massachusetts (MA) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/massachusetts.html): Q4 2026 Diesel $0.2400/gal (C$0.0889/L); Q1 2027 Diesel $0.2400/gal (N/A); Surcharge None ($0.0000).
+- [Michigan (MI) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/michigan.html): Q4 2026 Diesel $0.5240/gal (C$0.1941/L); Q1 2027 Diesel $0.5240/gal (N/A); Surcharge None ($0.0000).
+- [Minnesota (MN) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/minnesota.html): Q4 2026 Diesel $0.3260/gal (C$0.1207/L); Q1 2027 Diesel $0.3280/gal (N/A); Surcharge None ($0.0000).
+- [Mississippi (MS) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/mississippi.html): Q4 2026 Diesel $0.2400/gal (C$0.0889/L); Q1 2027 Diesel $0.2400/gal (N/A); Surcharge None ($0.0000).
+- [Missouri (MO) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/missouri.html): Q4 2026 Diesel $0.2950/gal (C$0.1092/L); Q1 2027 Diesel $0.2950/gal (N/A); Surcharge None ($0.0000).
+- [Montana (MT) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/montana.html): Q4 2026 Diesel $0.2975/gal (C$0.1102/L); Q1 2027 Diesel $0.2975/gal (N/A); Surcharge None ($0.0000).
+- [Nebraska (NE) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/nebraska.html): Q4 2026 Diesel $0.3180/gal (C$0.1178/L); Q1 2027 Diesel $0.3180/gal (N/A); Surcharge None ($0.0000).
+- [Nevada (NV) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/nevada.html): Q4 2026 Diesel $0.2700/gal (C$0.1000/L); Q1 2027 Diesel $0.2700/gal (N/A); Surcharge None ($0.0000).
+- [New Brunswick (NB) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-brunswick.html): Q4 2026 Diesel $0.4170/gal (C$0.1545/L); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (C$0.1545/L); Surcharge None ($0.0000).
+- [New Hampshire (NH) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-hampshire.html): Q4 2026 Diesel $0.2220/gal (C$0.0823/L); Q1 2027 Diesel $0.2220/gal (N/A); Surcharge None ($0.0000).
+- [New Jersey (NJ) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-jersey.html): Q4 2026 Diesel $0.5510/gal (C$0.2042/L); Q1 2027 Diesel $0.5510/gal (N/A); Surcharge None ($0.0000).
+- [New Mexico (NM) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-mexico.html): Q4 2026 Diesel $0.2100/gal (C$0.0778/L); Q1 2027 Diesel $0.2100/gal (N/A); Surcharge None ($0.0000).
+- [New York (NY) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-york.html): Q4 2026 Diesel $0.3805/gal (C$0.1409/L); Q1 2027 Diesel $0.3805/gal (N/A); Surcharge None ($0.0000).
+- [Newfoundland and Labrador (NL) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/newfoundland-and-labrador.html): Q4 2026 Diesel $0.2564/gal (C$0.0950/L); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (C$0.0950/L); Surcharge None ($0.0000).
+- [North Carolina (NC) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/north-carolina.html): Q4 2026 Diesel $0.4100/gal (C$0.1519/L); Q1 2027 Diesel $0.4100/gal (N/A); Surcharge None ($0.0000).
+- [North Dakota (ND) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/north-dakota.html): Q4 2026 Diesel $0.2300/gal (C$0.0853/L); Q1 2027 Diesel $0.2300/gal (N/A); Surcharge None ($0.0000).
+- [Nova Scotia (NS) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/nova-scotia.html): Q4 2026 Diesel $0.4157/gal (C$0.1540/L); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (C$0.1540/L); Surcharge None ($0.0000).
+- [Ohio (OH) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/ohio.html): Q4 2026 Diesel $0.4700/gal (C$0.1742/L); Q1 2027 Diesel $0.4700/gal (N/A); Surcharge None ($0.0000).
+- [Oklahoma (OK) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/oklahoma.html): Q4 2026 Diesel $0.1900/gal (C$0.0704/L); Q1 2027 Diesel $0.1900/gal (N/A); Surcharge None ($0.0000).
+- [Ontario (ON) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/ontario.html): Q4 2026 Diesel $0.2430/gal (C$0.0900/L); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (C$0.0900/L); Surcharge None ($0.0000).
+- [Oregon (OR) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/oregon.html): Q4 2026 Diesel N/A (N/A); Q1 2027 Diesel N/A (N/A); Surcharge None ($0.0000).
+- [Pennsylvania (PA) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/pennsylvania.html): Q4 2026 Diesel $0.7410/gal (C$0.2746/L); Q1 2027 Diesel $0.7410/gal (N/A); Surcharge None ($0.0000).
+- [Prince Edward Island (PE) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/prince-edward-island.html): Q4 2026 Diesel N/A (N/A); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (N/A); Surcharge None ($0.0000).
+- [Quebec (QC) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/quebec.html): Q4 2026 Diesel $0.5452/gal (C$0.2020/L); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (C$0.1320/L); Surcharge None ($0.0000).
+- [Rhode Island (RI) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/rhode-island.html): Q4 2026 Diesel $0.4000/gal (C$0.1482/L); Q1 2027 Diesel $0.4000/gal (N/A); Surcharge None ($0.0000).
+- [Saskatchewan (SK) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/saskatchewan.html): Q4 2026 Diesel $0.4049/gal (C$0.1500/L); Q1 2027 Diesel Pending official IFTA 1Q2027 exchange rate (C$0.1500/L); Surcharge None ($0.0000).
+- [South Carolina (SC) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/south-carolina.html): Q4 2026 Diesel $0.2800/gal (C$0.1038/L); Q1 2027 Diesel $0.2800/gal (N/A); Surcharge None ($0.0000).
+- [South Dakota (SD) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/south-dakota.html): Q4 2026 Diesel $0.2800/gal (C$0.1038/L); Q1 2027 Diesel $0.2800/gal (N/A); Surcharge None ($0.0000).
+- [Tennessee (TN) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/tennessee.html): Q4 2026 Diesel $0.2700/gal (C$0.1000/L); Q1 2027 Diesel $0.2700/gal (N/A); Surcharge None ($0.0000).
+- [Texas (TX) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/texas.html): Q4 2026 Diesel $0.2000/gal (C$0.0740/L); Q1 2027 Diesel $0.2000/gal (N/A); Surcharge None ($0.0000).
+- [Utah (UT) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/utah.html): Q4 2026 Diesel $0.3790/gal (C$0.1404/L); Q1 2027 Diesel $0.3790/gal (N/A); Surcharge None ($0.0000).
+- [Vermont (VT) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/vermont.html): Q4 2026 Diesel $0.3100/gal (C$0.1149/L); Q1 2027 Diesel $0.3100/gal (N/A); Surcharge None ($0.0000).
+- [Virginia (VA) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/virginia.html): Q4 2026 Diesel $0.3360/gal (C$0.1245/L); Q1 2027 Diesel $0.3360/gal (N/A); Surcharge $0.1430/gal.
+- [Washington (WA) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/washington.html): Q4 2026 Diesel $0.5950/gal (C$0.2204/L); Q1 2027 Diesel $0.5950/gal (N/A); Surcharge None ($0.0000).
+- [West Virginia (WV) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/west-virginia.html): Q4 2026 Diesel $0.3570/gal (C$0.1322/L); Q1 2027 Diesel $0.3720/gal (N/A); Surcharge None ($0.0000).
+- [Wisconsin (WI) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/wisconsin.html): Q4 2026 Diesel $0.3290/gal (C$0.1219/L); Q1 2027 Diesel $0.3290/gal (N/A); Surcharge None ($0.0000).
+- [Wyoming (WY) IFTA Rates](https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/wyoming.html): Q4 2026 Diesel $0.2400/gal (C$0.0889/L); Q1 2027 Diesel $0.2400/gal (N/A); Surcharge None ($0.0000).
