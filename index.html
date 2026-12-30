@@ -13,6 +13,12 @@
   <meta property="og:title" content="IFTA Fuel Tax Calculator (Q4 2026 &amp; Q1 2027) + Cost Per Mile — 58 States &amp; Provinces">
   <meta property="og:description" content="Free 100% browser-local IFTA quarterly fuel tax calculator with official Q4 2026 &amp; Q1 2027 iftach.org rates for all 58 US/CA jurisdictions, KY/VA surcharges, CPM math &amp; CSV export.">
   <meta property="og:url" content="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/">
+  <meta property="og:image" content="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IFTA Fuel Tax Calculator for Q4 2026 and Q1 2027, 58 US and Canadian jurisdictions">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/og-image.png">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
 {
@@ -92,6 +98,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="index.html" aria-current="page">Calculator</a>
         <a href="rates/index.html">All 58 Rates</a>
+        <a href="q4-2026-checklist.html">Q4 2026 Checklist</a>
         <a href="index.html#cpm">Cost Per Mile</a>
         <a href="index.html#faq">FAQ</a>
       </nav>
@@ -185,6 +192,7 @@
           </tbody>
         </table>
       </div>
+      <p class="sub" style="margin-top:12px;margin-bottom:0;">Preparing the Q4 2026 return? Use the printable <a href="q4-2026-checklist.html">IFTA Q4 2026 filing checklist</a>.</p>
     </section>
 
     <section class="panel">
@@ -252,6 +260,42 @@
       <a class="dir-card" href="rates/wisconsin.html"><span><strong>WI</strong> · Wisconsin</span><span class="dir-rate">$0.3290</span></a>
       <a class="dir-card" href="rates/wyoming.html"><span><strong>WY</strong> · Wyoming</span><span class="dir-rate">$0.2400</span></a>
       </div>
+    </section>
+
+    <section class="panel" id="embed">
+      <h2 style="margin-top:0;">Embed this calculator</h2>
+      <p class="sub">Add this free calculator to your own website or blog. Copy the code below and paste it into your page's HTML. It is free, needs no sign-up, and runs in the visitor's browser. The credit line under the calculator is appreciated but optional. On phones the calculator is taller, so you may want to raise <code>height</code> to about 1400.</p>
+      <label class="embed-label" for="embed-code">Embed code (iframe)</label>
+      <textarea class="embed-code" id="embed-code" readonly rows="5" spellcheck="false">&lt;iframe src=&quot;https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/embed.html&quot; title=&quot;IFTA Fuel Tax Calculator&quot; width=&quot;100%&quot; height=&quot;900&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;Calculator by &lt;a href=&quot;https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/&quot;&gt;Jess Dev Tools&lt;/a&gt;&lt;/p&gt;</textarea>
+      <div class="cta-actions">
+        <button type="button" class="btn btn-primary" id="embed-copy">Copy embed code</button>
+        <a class="btn btn-outline" href="embed.html" target="_blank" rel="noopener">Preview the embeddable version ↗</a>
+      </div>
+      <p class="embed-status" id="embed-status" role="status" aria-live="polite"></p>
+      <script>
+(function () {
+  var btn = document.getElementById('embed-copy');
+  var ta = document.getElementById('embed-code');
+  var st = document.getElementById('embed-status');
+  if (!btn || !ta) return;
+  function fallback() {
+    ta.focus(); ta.select();
+    try { return document.execCommand('copy'); } catch (e) { return false; }
+  }
+  function done(ok) {
+    st.textContent = ok ? "Copied. Paste the code into your website's HTML." : "Copy failed. Select the code above and copy it manually.";
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { done(fallback()); });
+    } else {
+      done(fallback());
+    }
+  });
+  ta.addEventListener('focus', function () { ta.select(); });
+})();
+</script>
     </section>
 
     <section class="panel" id="faq">
@@ -482,7 +526,7 @@
         <strong>IFTA Fuel Tax &amp; Cost-Per-Mile Calculator</strong> · 100% Browser-Local · Official Data from <a href="https://www.iftach.org/taxmatrix4/Taxmatrix.php" target="_blank" rel="noopener">iftach.org</a>
       </div>
       <div>
-        <a href="index.html">Calculator</a> · <a href="rates/index.html">58 Jurisdiction Rates</a> · <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Jess Dev Tools</a>
+        <a href="index.html">Calculator</a> · <a href="rates/index.html">58 Jurisdiction Rates</a> · <a href="q4-2026-checklist.html">Q4 2026 Checklist</a> · <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Jess Dev Tools</a>
       </div>
     </div>
   </footer>

@@ -4,6 +4,8 @@
 
 Calculator: https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/
 Master 58-Jurisdiction Rate Matrix: https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/
+Q4 2026 Filing Checklist (printable; standard due date January 31, 2027): https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/q4-2026-checklist.html
+Embeddable calculator for other websites (noindex): https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/embed.html
 Official Data Authority: https://www.iftach.org/taxmatrix4/Taxmatrix.php
 1Q2027 Exchange Rate Notice: 1 USD = 1.4391 CAD; 1 CAD = 0.6949 USD. Official USD and CAD rates are available for Canadian provinces. IFTA states that the 1Q2027 matrix is not final until March 2, 2027.
 

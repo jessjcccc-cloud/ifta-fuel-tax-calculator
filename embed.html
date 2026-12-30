@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>IFTA Fuel Tax Calculator (Q4 2026 &amp; Q1 2027) + Cost Per Mile — 58 States &amp; Provinces</title>
+<meta content="Free 100% browser-local IFTA quarterly fuel tax calculator with official Q4 2026 &amp; Q1 2027 iftach.org rates for all 58 US/CA jurisdictions, KY/VA surcharges, CPM math &amp; CSV export." name="description"/>
+<meta content="noindex, follow" name="robots"/>
+<meta content="#080c10" name="theme-color"/>
+<link href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/" rel="canonical"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23f59e0b' stroke-width='1.5'/%3E%3Cpath d='M7 20h18M9 14l4-4h6l4 4v6H9z' fill='none' stroke='%23f59e0b' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon"/>
+<meta content="website" property="og:type"/>
+<meta content="IFTA Fuel Tax Calculator (Q4 2026 &amp; Q1 2027) + Cost Per Mile — 58 States &amp; Provinces" property="og:title"/>
+<meta content="Free 100% browser-local IFTA quarterly fuel tax calculator with official Q4 2026 &amp; Q1 2027 iftach.org rates for all 58 US/CA jurisdictions, KY/VA surcharges, CPM math &amp; CSV export." property="og:description"/>
+<meta content="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/" property="og:url"/>
+<meta content="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/og-image.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="IFTA Fuel Tax Calculator for Q4 2026 and Q1 2027, 58 US and Canadian jurisdictions" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/og-image.png" name="twitter:image"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "IFTA Q4 2026 & Q1 2027 Fuel Tax + Cost-Per-Mile Calculator",
+  "url": "https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (100% browser-local)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "dateModified": "2026-12-30"
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the IFTA quarterly fuel tax formula work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sum all miles driven across all jurisdictions and divide by total tax-paid fuel purchased to get your Fleet Average MPG (rounded to 2 decimals). For each jurisdiction, Taxable Gallons = State Miles / Fleet MPG, Net Taxable Gallons = Taxable Gallons - Tax-Paid Gallons, and Net Tax = Net Taxable Gallons x State Tax Rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are Kentucky (KY) and Virginia (VA) IFTA surcharges calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kentucky ($0.1050/gal diesel) and Virginia ($0.1430/gal diesel) calculate their surcharge on TOTAL taxable gallons consumed in that state — not on net taxable gallons. This calculator applies both base tax and surcharge automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 1Q2027 IFTA exchange rate for Canadian provinces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IFTA, Inc. lists the 1Q2027 exchange rate as 1 USD = 1.4391 CAD and 1 CAD = 0.6949 USD. Canadian provinces now show the official USD/gal rates and are included in USD calculations. IFTA states that the 1Q2027 matrix is not final until March 2, 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my mileage or fuel receipt data uploaded to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never. Every calculation and CSV worksheet export runs 100% locally in your browser with zero login and zero cloud uploads. No cookies, no sign-up. Privacy-friendly page-view counts only (GoatCounter)."
+      }
+    }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "IFTA Fuel Tax Calculator",
+      "item": "https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/"
+    }
+  ]
+}
+  </script>
+<style>
+/* IFTA Q4 2026 & Q1 2027 Calculator — Responsive Static UI (1440 / 390 / 320) */
+:root {
+  --bg: #080c10;
+  --surface: #0f1620;
+  --surface-2: #141e2b;
+  --border: rgba(148, 163, 184, 0.18);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent-2: #34d399;
+  --cyan: #22d3ee;
+  --danger: #f87171;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; overflow-x: clip; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+.mono { font-family: var(--mono); }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 40; background: rgba(8, 12, 16, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap; padding: 8px 0; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; color: var(--text); font-size: 1.02rem; text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.nav a { color: var(--muted); font-size: 0.92rem; font-weight: 500; white-space: nowrap; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--text); text-decoration: none; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px; border-radius: 9px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: 0.15s; text-decoration: none; }
+.btn:hover { text-decoration: none; }
+.btn-primary { background: var(--accent); color: #090d12; }
+.btn-primary:hover { background: #fbbf24; }
+.btn-emerald { background: var(--accent-2); color: #062118; }
+.btn-emerald:hover { background: #6ee7b7; }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: transparent; color: var(--danger); border-color: rgba(248, 113, 113, 0.35); padding: 6px 10px; font-size: 0.82rem; }
+
+/* Hero & Sections */
+.section { padding: 28px 0; }
+.kicker { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 6px; }
+h1 { font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.2; margin: 0 0 10px; }
+h2 { font-size: clamp(1.18rem, 2.4vw, 1.5rem); line-height: 1.28; margin: 24px 0 10px; }
+h3 { font-size: 1.03rem; margin: 16px 0 6px; color: var(--text); }
+.sub { color: var(--muted); max-width: 78ch; margin: 0 0 16px; font-size: 0.96rem; }
+
+.warn-box { border: 1px solid rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.09); color: #fde68a; padding: 11px 14px; border-radius: 10px; font-size: 0.86rem; margin: 14px 0 18px; }
+.info-box { border: 1px solid rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.08); color: #cffafe; padding: 11px 14px; border-radius: 10px; font-size: 0.86rem; margin: 12px 0; }
+
+/* Calculator Controls */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+.controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.seg-group { display: inline-flex; flex-wrap: wrap; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+.seg-btn { background: transparent; color: var(--muted); border: 0; padding: 7px 12px; border-radius: 7px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+.seg-btn.active { background: var(--accent); color: #090d12; }
+
+/* KPI Strip */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.kpi-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+.kpi-val { font-family: var(--mono); font-size: 1.28rem; font-weight: 700; color: var(--text); word-break: break-word; }
+.kpi-val.pos { color: #fca5a5; }
+.kpi-val.neg { color: var(--accent-2); }
+
+/* Tables */
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 600px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+tr:last-child td { border-bottom: 0; }
+input[type="number"], input[type="search"], select {
+  width: 100%; min-width: 82px; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 0.9rem; font-family: var(--mono);
+}
+select { font-family: var(--sans); min-width: 150px; }
+input:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+
+/* CPM Grid */
+.cpm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+
+/* Directory Grid */
+.dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 12px; }
+.dir-card { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 9px 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-size: 0.86rem; }
+.dir-card:hover { border-color: var(--accent); text-decoration: none; }
+.dir-rate { font-family: var(--mono); font-size: 0.8rem; color: var(--accent-2); }
+
+/* CTA Box */
+.cta-box { background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(245,158,11,0.08)); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 14px; padding: 20px; margin-top: 24px; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); margin-top: 36px; padding: 22px 0; color: var(--muted); font-size: 0.84rem; }
+.footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 600px) {
+  .panel { padding: 13px; }
+  .header-inner { gap: 8px; }
+  .nav { gap: 11px; }
+  .btn { width: 100%; }
+  .controls-row .btn, .seg-group { width: 100%; justify-content: center; }
+}
+
+.site-header, .site-footer, .embed-hidden { display: none !important; }
+body { margin: 0; }
+main.wrap { padding: 16px; max-width: 100%; }
+.embed-credit { padding: 12px 16px 18px; font-size: 14px; }
+.embed-credit a { color: inherit; text-decoration: underline; }
+</style></head>
+<body>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/index.html" rel="noopener" target="_blank">IFTA<span>Calc</span> 2026/2027</a>
+<nav aria-label="Primary" class="nav">
+<a aria-current="page" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/index.html" rel="noopener" target="_blank">Calculator</a>
+<a href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/index.html" rel="noopener" target="_blank">All 58 Rates</a>
+<a href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/index.html#cpm" rel="noopener" target="_blank">Cost Per Mile</a>
+<a href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/index.html#faq" rel="noopener" target="_blank">FAQ</a>
+</nav>
+</div>
+</header>
+<main class="wrap section">
+<p class="kicker embed-hidden">// 100% browser-local · 58/58 us &amp; canada jurisdictions · official iftach.org rates</p>
+<h1>IFTA Q4 2026 &amp; Q1 2027 Quarterly Fuel Tax + Cost-Per-Mile Calculator</h1>
+<p class="sub embed-hidden">Enter miles driven and tax-paid fuel purchased by state or province to calculate fleet-wide MPG, taxable gallons, Kentucky/Virginia surcharges, net tax due or credit, and export a clean <strong>CSV quarterly filing worksheet</strong> — zero signup, zero cloud uploads.</p>
+<div class="warn-box"><strong>Disclaimer — Not tax, accounting, or legal advice.</strong> Official rates fetched directly from <a href="https://www.iftach.org/taxmatrix4/Taxmatrix.php" rel="noopener" target="_blank">iftach.org</a> on 2026-12-30. For quarterly estimation and worksheet preparation only; verify final returns with your base jurisdiction IFTA authority.</div>
+<section aria-label="IFTA Quarterly Fuel Tax Calculator" class="panel">
+<div class="controls-row">
+<div aria-label="Select IFTA Quarter" class="seg-group" role="group">
+<button class="seg-btn active" data-q="4Q2026" id="q-4Q2026" type="button">Q4 2026 (Official XML)</button>
+<button class="seg-btn" data-q="1Q2027" id="q-1Q2027" type="button">Q1 2027 (Latest Rates)</button>
+</div>
+<div aria-label="Select Fuel Type" class="seg-group" role="group">
+<button class="seg-btn active" data-f="diesel" id="f-diesel" type="button">Diesel</button>
+<button class="seg-btn" data-f="gasoline" id="f-gasoline" type="button">Gasoline</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<button class="btn btn-outline" id="btn-sample" type="button">Load 4-State Sample</button>
+<button class="btn btn-primary" id="btn-csv" type="button">Export CSV Worksheet ↓</button>
+</div>
+</div>
+<div class="info-box" id="fx-banner"></div>
+<div aria-live="polite" class="kpi-grid">
+<div class="kpi"><div class="kpi-label">Total Miles</div><div class="kpi-val" id="kpi-miles">0</div></div>
+<div class="kpi"><div class="kpi-label">Tax-Paid Fuel (gal)</div><div class="kpi-val" id="kpi-fuel">0.00</div></div>
+<div class="kpi"><div class="kpi-label">Fleet Average MPG</div><div class="kpi-val" id="kpi-mpg">0.00</div></div>
+<div class="kpi"><div class="kpi-label">Total Surcharge (KY/VA)</div><div class="kpi-val" id="kpi-surch">$0.00</div></div>
+<div class="kpi"><div class="kpi-label">Net Tax Due / (Credit)</div><div class="kpi-val" id="kpi-net">$0.00</div></div>
+</div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Jurisdiction</th>
+<th>Taxable Miles</th>
+<th>Tax-Paid Fuel (gal)</th>
+<th>Official Rate</th>
+<th>Taxable Gal</th>
+<th>Net Gal</th>
+<th>Surcharge</th>
+<th>Net Tax (USD)</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="rows-body"></tbody>
+</table>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+<button class="btn btn-outline" id="btn-add" type="button">+ Add Jurisdiction</button>
+<button class="btn btn-danger" id="btn-clear" type="button">Clear Rows</button>
+</div>
+</section>
+<section class="panel embed-hidden" id="cpm">
+<p class="kicker">// owner-operator unit economics</p>
+<h2 style="margin-top:2px;">Owner-Operator Cost-Per-Mile (CPM) Calculator</h2>
+<p class="sub">Automatically pulls your Total Miles and Net IFTA Tax from the calculator above to show your true quarterly cost per mile.</p>
+<div class="cpm-grid">
+<div class="field"><label for="cpm-fuel-cost">Total Fuel Spend ($)</label><input id="cpm-fuel-cost" min="0" step="10" type="number" value="4850"/></div>
+<div class="field"><label for="cpm-fixed">Fixed Costs: Truck, Ins, ELD ($)</label><input id="cpm-fixed" min="0" step="10" type="number" value="3200"/></div>
+<div class="field"><label for="cpm-var">Variable Costs: Maint, Tires, Tolls ($)</label><input id="cpm-var" min="0" step="10" type="number" value="1450"/></div>
+</div>
+<div class="kpi-grid">
+<div class="kpi"><div class="kpi-label">Total Cost Per Mile</div><div class="kpi-val" id="out-cpm-total">$0.00/mi</div></div>
+<div class="kpi"><div class="kpi-label">Fuel Cost Per Mile</div><div class="kpi-val" id="out-cpm-fuel">$0.00/mi</div></div>
+<div class="kpi"><div class="kpi-label">IFTA Impact Per Mile</div><div class="kpi-val" id="out-cpm-ifta">$0.000/mi</div></div>
+</div>
+</section>
+<section class="panel embed-hidden">
+<h2>2026/2027 Key IFTA Deadlines &amp; Notable Official Rate Changes</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Item / Jurisdiction</th><th>Official Q4 2026</th><th>Official Q1 2027</th><th>Filing Impact</th></tr></thead>
+<tbody>
+<tr><td><strong>Q4 2026 Return Deadline</strong></td><td>Oct 1 – Dec 31, 2026</td><td>Due Jan 31, 2027 (next biz day)</td><td>Use official 4Q2026 XML rates</td></tr>
+<tr><td><strong>Q1 2027 Return Deadline</strong></td><td>—</td><td>Jan 1 – Mar 31, 2027 (Due Apr 30, 2027)</td><td>Check updated 1Q2027 rates &amp; CA FX</td></tr>
+<tr><td><strong>West Virginia (WV) Diesel</strong></td><td class="mono">$0.3570/gal</td><td class="mono">$0.3720/gal</td><td>+$0.0150/gal increase in Q1 2027</td></tr>
+<tr><td><strong>Minnesota (MN) Diesel</strong></td><td class="mono">$0.3260/gal</td><td class="mono">$0.3280/gal</td><td>+$0.0020/gal increase in Q1 2027</td></tr>
+<tr><td><strong>Quebec (QC) Diesel</strong></td><td class="mono">C$0.2020/L</td><td class="mono">C$0.1320/L</td><td>-C$0.0700/L decrease in Q1 2027</td></tr>
+<tr><td><strong>Kentucky (KY) &amp; Virginia (VA)</strong></td><td class="mono">KY +$0.1050 · VA +$0.1430</td><td class="mono">KY +$0.1050 · VA +$0.1430</td><td>Surcharge taxed on total taxable gallons</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel embed-hidden">
+<div class="controls-row" style="margin-bottom:6px;">
+<h2 style="margin:0;">All 58 US &amp; Canadian IFTA Jurisdiction Rate Pages</h2>
+<a class="btn btn-outline" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/index.html" rel="noopener" target="_blank">Open Full 58-Row Table →</a>
+</div>
+<div class="dir-grid">
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/alabama.html" rel="noopener" target="_blank"><span><strong>AL</strong> · Alabama</span><span class="dir-rate">$0.3100</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/alberta.html" rel="noopener" target="_blank"><span><strong>AB</strong> · Alberta</span><span class="dir-rate">C$0.00</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/arizona.html" rel="noopener" target="_blank"><span><strong>AZ</strong> · Arizona</span><span class="dir-rate">$0.2600</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/arkansas.html" rel="noopener" target="_blank"><span><strong>AR</strong> · Arkansas</span><span class="dir-rate">$0.2850</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/british-columbia.html" rel="noopener" target="_blank"><span><strong>BC</strong> · British Columbia</span><span class="dir-rate">C$0.1500/L</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/california.html" rel="noopener" target="_blank"><span><strong>CA</strong> · California</span><span class="dir-rate">$0.9790</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/colorado.html" rel="noopener" target="_blank"><span><strong>CO</strong> · Colorado</span><span class="dir-rate">$0.3350</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/connecticut.html" rel="noopener" target="_blank"><span><strong>CT</strong> · Connecticut</span><span class="dir-rate">$0.4990</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/delaware.html" rel="noopener" target="_blank"><span><strong>DE</strong> · Delaware</span><span class="dir-rate">$0.2200</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/florida.html" rel="noopener" target="_blank"><span><strong>FL</strong> · Florida</span><span class="dir-rate">$0.4097</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/georgia.html" rel="noopener" target="_blank"><span><strong>GA</strong> · Georgia</span><span class="dir-rate">$0.3730</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/idaho.html" rel="noopener" target="_blank"><span><strong>ID</strong> · Idaho</span><span class="dir-rate">$0.3200</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/illinois.html" rel="noopener" target="_blank"><span><strong>IL</strong> · Illinois</span><span class="dir-rate">$0.7380</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/indiana.html" rel="noopener" target="_blank"><span><strong>IN</strong> · Indiana</span><span class="dir-rate">$0.6300</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/iowa.html" rel="noopener" target="_blank"><span><strong>IA</strong> · Iowa</span><span class="dir-rate">$0.3250</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/kansas.html" rel="noopener" target="_blank"><span><strong>KS</strong> · Kansas</span><span class="dir-rate">$0.2600</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/kentucky.html" rel="noopener" target="_blank"><span><strong>KY</strong> · Kentucky</span><span class="dir-rate">$0.2200</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/louisiana.html" rel="noopener" target="_blank"><span><strong>LA</strong> · Louisiana</span><span class="dir-rate">$0.2000</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/maine.html" rel="noopener" target="_blank"><span><strong>ME</strong> · Maine</span><span class="dir-rate">$0.3120</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/manitoba.html" rel="noopener" target="_blank"><span><strong>MB</strong> · Manitoba</span><span class="dir-rate">C$0.1250/L</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/maryland.html" rel="noopener" target="_blank"><span><strong>MD</strong> · Maryland</span><span class="dir-rate">$0.4745</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/massachusetts.html" rel="noopener" target="_blank"><span><strong>MA</strong> · Massachusetts</span><span class="dir-rate">$0.2400</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/michigan.html" rel="noopener" target="_blank"><span><strong>MI</strong> · Michigan</span><span class="dir-rate">$0.5240</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/minnesota.html" rel="noopener" target="_blank"><span><strong>MN</strong> · Minnesota</span><span class="dir-rate">$0.3280</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/mississippi.html" rel="noopener" target="_blank"><span><strong>MS</strong> · Mississippi</span><span class="dir-rate">$0.2400</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/missouri.html" rel="noopener" target="_blank"><span><strong>MO</strong> · Missouri</span><span class="dir-rate">$0.2950</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/montana.html" rel="noopener" target="_blank"><span><strong>MT</strong> · Montana</span><span class="dir-rate">$0.2975</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/nebraska.html" rel="noopener" target="_blank"><span><strong>NE</strong> · Nebraska</span><span class="dir-rate">$0.3180</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/nevada.html" rel="noopener" target="_blank"><span><strong>NV</strong> · Nevada</span><span class="dir-rate">$0.2700</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-brunswick.html" rel="noopener" target="_blank"><span><strong>NB</strong> · New Brunswick</span><span class="dir-rate">C$0.1545/L</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-hampshire.html" rel="noopener" target="_blank"><span><strong>NH</strong> · New Hampshire</span><span class="dir-rate">$0.2220</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-jersey.html" rel="noopener" target="_blank"><span><strong>NJ</strong> · New Jersey</span><span class="dir-rate">$0.5510</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-mexico.html" rel="noopener" target="_blank"><span><strong>NM</strong> · New Mexico</span><span class="dir-rate">$0.2100</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/new-york.html" rel="noopener" target="_blank"><span><strong>NY</strong> · New York</span><span class="dir-rate">$0.3805</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/newfoundland-and-labrador.html" rel="noopener" target="_blank"><span><strong>NL</strong> · Newfoundland and Labrador</span><span class="dir-rate">C$0.0950/L</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/north-carolina.html" rel="noopener" target="_blank"><span><strong>NC</strong> · North Carolina</span><span class="dir-rate">$0.4100</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/north-dakota.html" rel="noopener" target="_blank"><span><strong>ND</strong> · North Dakota</span><span class="dir-rate">$0.2300</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/nova-scotia.html" rel="noopener" target="_blank"><span><strong>NS</strong> · Nova Scotia</span><span class="dir-rate">C$0.1540/L</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/ohio.html" rel="noopener" target="_blank"><span><strong>OH</strong> · Ohio</span><span class="dir-rate">$0.4700</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/oklahoma.html" rel="noopener" target="_blank"><span><strong>OK</strong> · Oklahoma</span><span class="dir-rate">$0.1900</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/ontario.html" rel="noopener" target="_blank"><span><strong>ON</strong> · Ontario</span><span class="dir-rate">C$0.0900/L</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/oregon.html" rel="noopener" target="_blank"><span><strong>OR</strong> · Oregon</span><span class="dir-rate">N/A</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/pennsylvania.html" rel="noopener" target="_blank"><span><strong>PA</strong> · Pennsylvania</span><span class="dir-rate">$0.7410</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/prince-edward-island.html" rel="noopener" target="_blank"><span><strong>PE</strong> · Prince Edward Island</span><span class="dir-rate">N/A</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/quebec.html" rel="noopener" target="_blank"><span><strong>QC</strong> · Quebec</span><span class="dir-rate">C$0.1320/L</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/rhode-island.html" rel="noopener" target="_blank"><span><strong>RI</strong> · Rhode Island</span><span class="dir-rate">$0.4000</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/saskatchewan.html" rel="noopener" target="_blank"><span><strong>SK</strong> · Saskatchewan</span><span class="dir-rate">C$0.1500/L</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/south-carolina.html" rel="noopener" target="_blank"><span><strong>SC</strong> · South Carolina</span><span class="dir-rate">$0.2800</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/south-dakota.html" rel="noopener" target="_blank"><span><strong>SD</strong> · South Dakota</span><span class="dir-rate">$0.2800</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/tennessee.html" rel="noopener" target="_blank"><span><strong>TN</strong> · Tennessee</span><span class="dir-rate">$0.2700</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/texas.html" rel="noopener" target="_blank"><span><strong>TX</strong> · Texas</span><span class="dir-rate">$0.2000</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/utah.html" rel="noopener" target="_blank"><span><strong>UT</strong> · Utah</span><span class="dir-rate">$0.3790</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/vermont.html" rel="noopener" target="_blank"><span><strong>VT</strong> · Vermont</span><span class="dir-rate">$0.3100</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/virginia.html" rel="noopener" target="_blank"><span><strong>VA</strong> · Virginia</span><span class="dir-rate">$0.3360</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/washington.html" rel="noopener" target="_blank"><span><strong>WA</strong> · Washington</span><span class="dir-rate">$0.5950</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/west-virginia.html" rel="noopener" target="_blank"><span><strong>WV</strong> · West Virginia</span><span class="dir-rate">$0.3720</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/wisconsin.html" rel="noopener" target="_blank"><span><strong>WI</strong> · Wisconsin</span><span class="dir-rate">$0.3290</span></a>
+<a class="dir-card" href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/wyoming.html" rel="noopener" target="_blank"><span><strong>WY</strong> · Wyoming</span><span class="dir-rate">$0.2400</span></a>
+</div>
+</section>
+<section class="panel embed-hidden" id="faq">
+<h2>Frequently Asked Questions</h2>
+<h3>How does the IFTA quarterly fuel tax formula work?</h3><p class="sub">Sum all miles driven across all jurisdictions and divide by total tax-paid fuel purchased to get your Fleet Average MPG (rounded to 2 decimals). For each jurisdiction, Taxable Gallons = State Miles / Fleet MPG, Net Taxable Gallons = Taxable Gallons - Tax-Paid Gallons, and Net Tax = Net Taxable Gallons x State Tax Rate.</p><h3>How are Kentucky (KY) and Virginia (VA) IFTA surcharges calculated?</h3><p class="sub">Kentucky ($0.1050/gal diesel) and Virginia ($0.1430/gal diesel) calculate their surcharge on TOTAL taxable gallons consumed in that state — not on net taxable gallons. This calculator applies both base tax and surcharge automatically.</p><h3>What is the 1Q2027 IFTA exchange rate for Canadian provinces?</h3><p class="sub">IFTA, Inc. lists the 1Q2027 exchange rate as 1 USD = 1.4391 CAD and 1 CAD = 0.6949 USD. Canadian provinces now show the official USD/gal rates and are included in USD calculations. IFTA states that the 1Q2027 matrix is not final until March 2, 2027.</p><h3>Is my mileage or fuel receipt data uploaded to any server?</h3><p class="sub">Never. Every calculation and CSV worksheet export runs 100% locally in your browser with zero login and zero cloud uploads. No cookies, no sign-up. Privacy-friendly page-view counts only (GoatCounter).</p>
+</section>
+<aside class="cta-box embed-hidden">
+<p class="kicker">// 100% offline bookkeeping &amp; csv tools — zero monthly saas fees</p>
+<h2 style="margin-top:4px;">Need Offline Fuel Receipt Auditing &amp; Annual P&amp;L Reconciliation?</h2>
+<p class="sub" style="margin-bottom:8px;">Owner-operators and small fleets lose hours matching fuel card CSVs, toll statements, and paper receipts at year-end. Run our pure-Python offline CLIs locally — one-time purchase, zero bank logins or cloud uploads.</p>
+<div class="cta-actions">
+<a class="btn btn-emerald" href="https://jess-dev-tools.myshoppex.io/product/indie-saas-annual-p-l-expense-categorizer-missing-receipt-auditor-cli-v1-0-early-bird-24-value-34" rel="noopener" target="_blank">Annual P&amp;L &amp; Missing-Receipt Auditor ($24) ↗</a>
+<a class="btn btn-outline" href="https://jess-dev-tools.myshoppex.io/product/excel-reconciliation-cleaning-automation-toolkit" rel="noopener" target="_blank">Excel &amp; CSV Reconciliation Toolkit ($19) ↗</a>
+<a class="btn btn-outline" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" rel="noopener" target="_blank">$129 All-Access Mega Bundle (30 Tools) ↗</a>
+</div>
+</aside>
+<script>
+      const IFTA_DATA = {"fetched_date": "2026-12-30", "quarters": {"4Q2026": {"label": "Q4 2026 (Final Official XML)", "exchange_rate": {"status": "published", "usd_to_cad": "1.4023", "cad_to_usd": "0.7131", "note": "U.S./Canada Exchange Rate 1.4023 - 0.7131"}, "source_url": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=4Q2026", "jurisdictions": [{"code": "AL", "name": "Alabama", "country": "US", "d_usd": "0.3100", "d_cad": "0.1149", "g_usd": "0.3000", "g_cad": "0.1112", "sd_usd": null, "sg_usd": null}, {"code": "AB", "name": "Alberta", "country": "CA", "d_usd": null, "d_cad": null, "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "AZ", "name": "Arizona", "country": "US", "d_usd": "0.2600", "d_cad": "0.0963", "g_usd": "0.1800", "g_cad": "0.0668", "sd_usd": null, "sg_usd": null}, {"code": "AR", "name": "Arkansas", "country": "US", "d_usd": "0.2850", "d_cad": "0.1056", "g_usd": "0.2470", "g_cad": "0.0916", "sd_usd": null, "sg_usd": null}, {"code": "BC", "name": "British Columbia", "country": "CA", "d_usd": "0.4049", "d_cad": "0.1500", "g_usd": "0.3914", "g_cad": "0.1450", "sd_usd": null, "sg_usd": null}, {"code": "CA", "name": "California", "country": "US", "d_usd": "0.9790", "d_cad": "0.3628", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "CO", "name": "Colorado", "country": "US", "d_usd": "0.3350", "d_cad": "0.1241", "g_usd": "0.2800", "g_cad": "0.1038", "sd_usd": null, "sg_usd": null}, {"code": "CT", "name": "Connecticut", "country": "US", "d_usd": "0.4990", "d_cad": "0.1848", "g_usd": "0.2500", "g_cad": "0.0927", "sd_usd": null, "sg_usd": null}, {"code": "DE", "name": "Delaware", "country": "US", "d_usd": "0.2200", "d_cad": "0.0815", "g_usd": "0.2300", "g_cad": "0.0853", "sd_usd": null, "sg_usd": null}, {"code": "FL", "name": "Florida", "country": "US", "d_usd": "0.4097", "d_cad": "0.1517", "g_usd": "0.4110", "g_cad": "0.1523", "sd_usd": null, "sg_usd": null}, {"code": "GA", "name": "Georgia", "country": "US", "d_usd": "0.3730", "d_cad": "0.1381", "g_usd": "0.3330", "g_cad": "0.1234", "sd_usd": null, "sg_usd": null}, {"code": "ID", "name": "Idaho", "country": "US", "d_usd": "0.3200", "d_cad": "0.1185", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "IL", "name": "Illinois", "country": "US", "d_usd": "0.7380", "d_cad": "0.2735", "g_usd": "0.6530", "g_cad": "0.2419", "sd_usd": null, "sg_usd": null}, {"code": "IN", "name": "Indiana", "country": "US", "d_usd": "0.6300", "d_cad": "0.2333", "g_usd": "0.3700", "g_cad": "0.1371", "sd_usd": null, "sg_usd": null}, {"code": "IA", "name": "Iowa", "country": "US", "d_usd": "0.3250", "d_cad": "0.1205", "g_usd": "0.3000", "g_cad": "0.1112", "sd_usd": null, "sg_usd": null}, {"code": "KS", "name": "Kansas", "country": "US", "d_usd": "0.2600", "d_cad": "0.0963", "g_usd": "0.2400", "g_cad": "0.0889", "sd_usd": null, "sg_usd": null}, {"code": "KY", "name": "Kentucky", "country": "US", "d_usd": "0.2200", "d_cad": "0.0815", "g_usd": "0.2500", "g_cad": "0.0927", "sd_usd": "0.1050", "sg_usd": "0.0450"}, {"code": "LA", "name": "Louisiana", "country": "US", "d_usd": "0.2000", "d_cad": "0.0740", "g_usd": "0.2000", "g_cad": "0.0740", "sd_usd": null, "sg_usd": null}, {"code": "ME", "name": "Maine", "country": "US", "d_usd": "0.3120", "d_cad": "0.1156", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "MB", "name": "Manitoba", "country": "CA", "d_usd": "0.3374", "d_cad": "0.1250", "g_usd": "0.3374", "g_cad": "0.1250", "sd_usd": null, "sg_usd": null}, {"code": "MD", "name": "Maryland", "country": "US", "d_usd": "0.4745", "d_cad": "0.1759", "g_usd": "0.4660", "g_cad": "0.1726", "sd_usd": null, "sg_usd": null}, {"code": "MA", "name": "Massachusetts", "country": "US", "d_usd": "0.2400", "d_cad": "0.0889", "g_usd": "0.2400", "g_cad": "0.0889", "sd_usd": null, "sg_usd": null}, {"code": "MI", "name": "Michigan", "country": "US", "d_usd": "0.5240", "d_cad": "0.1941", "g_usd": "0.5240", "g_cad": "0.1941", "sd_usd": null, "sg_usd": null}, {"code": "MN", "name": "Minnesota", "country": "US", "d_usd": "0.3260", "d_cad": "0.1207", "g_usd": "0.3260", "g_cad": "0.1207", "sd_usd": null, "sg_usd": null}, {"code": "MS", "name": "Mississippi", "country": "US", "d_usd": "0.2400", "d_cad": "0.0889", "g_usd": "0.2400", "g_cad": "0.0889", "sd_usd": null, "sg_usd": null}, {"code": "MO", "name": "Missouri", "country": "US", "d_usd": "0.2950", "d_cad": "0.1092", "g_usd": "0.2950", "g_cad": "0.1092", "sd_usd": null, "sg_usd": null}, {"code": "MT", "name": "Montana", "country": "US", "d_usd": "0.2975", "d_cad": "0.1102", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "NE", "name": "Nebraska", "country": "US", "d_usd": "0.3180", "d_cad": "0.1178", "g_usd": "0.3180", "g_cad": "0.1178", "sd_usd": null, "sg_usd": null}, {"code": "NV", "name": "Nevada", "country": "US", "d_usd": "0.2700", "d_cad": "0.1000", "g_usd": "0.2300", "g_cad": "0.0853", "sd_usd": null, "sg_usd": null}, {"code": "NB", "name": "New Brunswick", "country": "CA", "d_usd": "0.4170", "d_cad": "0.1545", "g_usd": "0.2934", "g_cad": "0.1087", "sd_usd": null, "sg_usd": null}, {"code": "NH", "name": "New Hampshire", "country": "US", "d_usd": "0.2220", "d_cad": "0.0823", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "NJ", "name": "New Jersey", "country": "US", "d_usd": "0.5510", "d_cad": "0.2042", "g_usd": "0.4810", "g_cad": "0.1782", "sd_usd": null, "sg_usd": null}, {"code": "NM", "name": "New Mexico", "country": "US", "d_usd": "0.2100", "d_cad": "0.0778", "g_usd": "0.1200", "g_cad": "0.0445", "sd_usd": null, "sg_usd": null}, {"code": "NY", "name": "New York", "country": "US", "d_usd": "0.3805", "d_cad": "0.1409", "g_usd": "0.3980", "g_cad": "0.1475", "sd_usd": null, "sg_usd": null}, {"code": "NL", "name": "Newfoundland and Labrador", "country": "CA", "d_usd": "0.2564", "d_cad": "0.0950", "g_usd": "0.2025", "g_cad": "0.0750", "sd_usd": null, "sg_usd": null}, {"code": "NC", "name": "North Carolina", "country": "US", "d_usd": "0.4100", "d_cad": "0.1519", "g_usd": "0.4100", "g_cad": "0.1519", "sd_usd": null, "sg_usd": null}, {"code": "ND", "name": "North Dakota", "country": "US", "d_usd": "0.2300", "d_cad": "0.0853", "g_usd": "0.2300", "g_cad": "0.0853", "sd_usd": null, "sg_usd": null}, {"code": "NS", "name": "Nova Scotia", "country": "CA", "d_usd": "0.4157", "d_cad": "0.1540", "g_usd": "0.4184", "g_cad": "0.1550", "sd_usd": null, "sg_usd": null}, {"code": "OH", "name": "Ohio", "country": "US", "d_usd": "0.4700", "d_cad": "0.1742", "g_usd": "0.3850", "g_cad": "0.1426", "sd_usd": null, "sg_usd": null}, {"code": "OK", "name": "Oklahoma", "country": "US", "d_usd": "0.1900", "d_cad": "0.0704", "g_usd": "0.1900", "g_cad": "0.0704", "sd_usd": null, "sg_usd": null}, {"code": "ON", "name": "Ontario", "country": "CA", "d_usd": "0.2430", "d_cad": "0.0900", "g_usd": "0.2430", "g_cad": "0.0900", "sd_usd": null, "sg_usd": null}, {"code": "OR", "name": "Oregon", "country": "US", "d_usd": null, "d_cad": null, "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "PA", "name": "Pennsylvania", "country": "US", "d_usd": "0.7410", "d_cad": "0.2746", "g_usd": "0.5760", "g_cad": "0.2134", "sd_usd": null, "sg_usd": null}, {"code": "PE", "name": "Prince Edward Island", "country": "CA", "d_usd": null, "d_cad": null, "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "QC", "name": "Quebec", "country": "CA", "d_usd": "0.5452", "d_cad": "0.2020", "g_usd": "0.5182", "g_cad": "0.1920", "sd_usd": null, "sg_usd": null}, {"code": "RI", "name": "Rhode Island", "country": "US", "d_usd": "0.4000", "d_cad": "0.1482", "g_usd": "0.4000", "g_cad": "0.1482", "sd_usd": null, "sg_usd": null}, {"code": "SK", "name": "Saskatchewan", "country": "CA", "d_usd": "0.4049", "d_cad": "0.1500", "g_usd": "0.4049", "g_cad": "0.1500", "sd_usd": null, "sg_usd": null}, {"code": "SC", "name": "South Carolina", "country": "US", "d_usd": "0.2800", "d_cad": "0.1038", "g_usd": "0.2800", "g_cad": "0.1038", "sd_usd": null, "sg_usd": null}, {"code": "SD", "name": "South Dakota", "country": "US", "d_usd": "0.2800", "d_cad": "0.1038", "g_usd": "0.2800", "g_cad": "0.1038", "sd_usd": null, "sg_usd": null}, {"code": "TN", "name": "Tennessee", "country": "US", "d_usd": "0.2700", "d_cad": "0.1000", "g_usd": "0.2600", "g_cad": "0.0963", "sd_usd": null, "sg_usd": null}, {"code": "TX", "name": "Texas", "country": "US", "d_usd": "0.2000", "d_cad": "0.0740", "g_usd": "0.2000", "g_cad": "0.0740", "sd_usd": null, "sg_usd": null}, {"code": "UT", "name": "Utah", "country": "US", "d_usd": "0.3790", "d_cad": "0.1404", "g_usd": "0.3190", "g_cad": "0.1182", "sd_usd": null, "sg_usd": null}, {"code": "VT", "name": "Vermont", "country": "US", "d_usd": "0.3100", "d_cad": "0.1149", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "VA", "name": "Virginia", "country": "US", "d_usd": "0.3360", "d_cad": "0.1245", "g_usd": "0.3260", "g_cad": "0.1207", "sd_usd": "0.1430", "sg_usd": "0.1530"}, {"code": "WA", "name": "Washington", "country": "US", "d_usd": "0.5950", "d_cad": "0.2204", "g_usd": "0.5650", "g_cad": "0.2094", "sd_usd": null, "sg_usd": null}, {"code": "WV", "name": "West Virginia", "country": "US", "d_usd": "0.3570", "d_cad": "0.1322", "g_usd": "0.3570", "g_cad": "0.1322", "sd_usd": null, "sg_usd": null}, {"code": "WI", "name": "Wisconsin", "country": "US", "d_usd": "0.3290", "d_cad": "0.1219", "g_usd": "0.3290", "g_cad": "0.1219", "sd_usd": null, "sg_usd": null}, {"code": "WY", "name": "Wyoming", "country": "US", "d_usd": "0.2400", "d_cad": "0.0889", "g_usd": "0.2400", "g_cad": "0.0889", "sd_usd": null, "sg_usd": null}]}, "1Q2027": {"label": "Q1 2027 (Official Rates — Preliminary)", "exchange_rate": {"status": "published", "usd_to_cad": "1.4391", "cad_to_usd": "0.6949", "note": "1 USD = 1.4391 CAD | 1 CAD = 0.6949 USD"}, "source_url": "https://www.iftach.org/taxmatrix4/Taxmatrix.php?QY=1Q2027", "jurisdictions": [{"code": "AL", "name": "Alabama", "country": "US", "d_usd": "0.3100", "d_cad": "0.1179", "g_usd": "0.3000", "g_cad": "0.1141", "sd_usd": null, "sg_usd": null}, {"code": "AB", "name": "Alberta", "country": "CA", "d_usd": null, "d_cad": null, "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "AZ", "name": "Arizona", "country": "US", "d_usd": "0.2600", "d_cad": "0.0989", "g_usd": "0.1800", "g_cad": "0.0685", "sd_usd": null, "sg_usd": null}, {"code": "AR", "name": "Arkansas", "country": "US", "d_usd": "0.2850", "d_cad": "0.1084", "g_usd": "0.2470", "g_cad": "0.0940", "sd_usd": null, "sg_usd": null}, {"code": "BC", "name": "British Columbia", "country": "CA", "d_usd": "0.3946", "d_cad": "0.1500", "g_usd": "0.3813", "g_cad": "0.1450", "sd_usd": null, "sg_usd": null}, {"code": "CA", "name": "California", "country": "US", "d_usd": "0.9790", "d_cad": "0.3723", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "CO", "name": "Colorado", "country": "US", "d_usd": "0.3350", "d_cad": "0.1274", "g_usd": "0.2800", "g_cad": "0.1065", "sd_usd": null, "sg_usd": null}, {"code": "CT", "name": "Connecticut", "country": "US", "d_usd": "0.4990", "d_cad": "0.1897", "g_usd": "0.2500", "g_cad": "0.0951", "sd_usd": null, "sg_usd": null}, {"code": "DE", "name": "Delaware", "country": "US", "d_usd": "0.2200", "d_cad": "0.0836", "g_usd": "0.2300", "g_cad": "0.0875", "sd_usd": null, "sg_usd": null}, {"code": "FL", "name": "Florida", "country": "US", "d_usd": "0.4097", "d_cad": "0.1557", "g_usd": "0.4110", "g_cad": "0.1563", "sd_usd": null, "sg_usd": null}, {"code": "GA", "name": "Georgia", "country": "US", "d_usd": "0.3730", "d_cad": "0.1417", "g_usd": "0.3330", "g_cad": "0.1266", "sd_usd": null, "sg_usd": null}, {"code": "ID", "name": "Idaho", "country": "US", "d_usd": "0.3200", "d_cad": "0.1216", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "IL", "name": "Illinois", "country": "US", "d_usd": "0.7380", "d_cad": "0.2806", "g_usd": "0.6530", "g_cad": "0.2482", "sd_usd": null, "sg_usd": null}, {"code": "IN", "name": "Indiana", "country": "US", "d_usd": "0.6300", "d_cad": "0.2395", "g_usd": "0.3700", "g_cad": "0.1407", "sd_usd": null, "sg_usd": null}, {"code": "IA", "name": "Iowa", "country": "US", "d_usd": "0.3250", "d_cad": "0.1236", "g_usd": "0.3000", "g_cad": "0.1141", "sd_usd": null, "sg_usd": null}, {"code": "KS", "name": "Kansas", "country": "US", "d_usd": "0.2600", "d_cad": "0.0989", "g_usd": "0.2400", "g_cad": "0.0912", "sd_usd": null, "sg_usd": null}, {"code": "KY", "name": "Kentucky", "country": "US", "d_usd": "0.2200", "d_cad": "0.0836", "g_usd": "0.2500", "g_cad": "0.0951", "sd_usd": "0.1050", "sg_usd": "0.0450"}, {"code": "LA", "name": "Louisiana", "country": "US", "d_usd": "0.2000", "d_cad": "0.0760", "g_usd": "0.2000", "g_cad": "0.0760", "sd_usd": null, "sg_usd": null}, {"code": "ME", "name": "Maine", "country": "US", "d_usd": "0.3120", "d_cad": "0.1186", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "MB", "name": "Manitoba", "country": "CA", "d_usd": "0.3287", "d_cad": "0.1250", "g_usd": "0.3287", "g_cad": "0.1250", "sd_usd": null, "sg_usd": null}, {"code": "MD", "name": "Maryland", "country": "US", "d_usd": "0.4745", "d_cad": "0.1805", "g_usd": "0.4660", "g_cad": "0.1771", "sd_usd": null, "sg_usd": null}, {"code": "MA", "name": "Massachusetts", "country": "US", "d_usd": "0.2400", "d_cad": "0.0912", "g_usd": "0.2400", "g_cad": "0.0912", "sd_usd": null, "sg_usd": null}, {"code": "MI", "name": "Michigan", "country": "US", "d_usd": "0.5240", "d_cad": "0.1992", "g_usd": "0.5240", "g_cad": "0.1992", "sd_usd": null, "sg_usd": null}, {"code": "MN", "name": "Minnesota", "country": "US", "d_usd": "0.3280", "d_cad": "0.1248", "g_usd": "0.3280", "g_cad": "0.1248", "sd_usd": null, "sg_usd": null}, {"code": "MS", "name": "Mississippi", "country": "US", "d_usd": "0.2400", "d_cad": "0.0912", "g_usd": "0.2400", "g_cad": "0.0912", "sd_usd": null, "sg_usd": null}, {"code": "MO", "name": "Missouri", "country": "US", "d_usd": "0.2950", "d_cad": "0.1121", "g_usd": "0.2950", "g_cad": "0.1121", "sd_usd": null, "sg_usd": null}, {"code": "MT", "name": "Montana", "country": "US", "d_usd": "0.2975", "d_cad": "0.1131", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "NE", "name": "Nebraska", "country": "US", "d_usd": "0.3180", "d_cad": "0.1209", "g_usd": "0.3180", "g_cad": "0.1209", "sd_usd": null, "sg_usd": null}, {"code": "NV", "name": "Nevada", "country": "US", "d_usd": "0.2700", "d_cad": "0.1026", "g_usd": "0.2300", "g_cad": "0.0875", "sd_usd": null, "sg_usd": null}, {"code": "NB", "name": "New Brunswick", "country": "CA", "d_usd": "0.4064", "d_cad": "0.1545", "g_usd": "0.2859", "g_cad": "0.1087", "sd_usd": null, "sg_usd": null}, {"code": "NH", "name": "New Hampshire", "country": "US", "d_usd": "0.2220", "d_cad": "0.0845", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "NJ", "name": "New Jersey", "country": "US", "d_usd": "0.5510", "d_cad": "0.2095", "g_usd": "0.4810", "g_cad": "0.1829", "sd_usd": null, "sg_usd": null}, {"code": "NM", "name": "New Mexico", "country": "US", "d_usd": "0.2100", "d_cad": "0.0799", "g_usd": "0.1200", "g_cad": "0.0456", "sd_usd": null, "sg_usd": null}, {"code": "NY", "name": "New York", "country": "US", "d_usd": "0.3805", "d_cad": "0.1446", "g_usd": "0.3980", "g_cad": "0.1514", "sd_usd": null, "sg_usd": null}, {"code": "NL", "name": "Newfoundland and Labrador", "country": "CA", "d_usd": "0.2499", "d_cad": "0.0950", "g_usd": "0.1973", "g_cad": "0.0750", "sd_usd": null, "sg_usd": null}, {"code": "NC", "name": "North Carolina", "country": "US", "d_usd": "0.4100", "d_cad": "0.1558", "g_usd": "0.4100", "g_cad": "0.1558", "sd_usd": null, "sg_usd": null}, {"code": "ND", "name": "North Dakota", "country": "US", "d_usd": "0.2300", "d_cad": "0.0875", "g_usd": "0.2300", "g_cad": "0.0875", "sd_usd": null, "sg_usd": null}, {"code": "NS", "name": "Nova Scotia", "country": "CA", "d_usd": "0.4050", "d_cad": "0.1540", "g_usd": "0.4077", "g_cad": "0.1550", "sd_usd": null, "sg_usd": null}, {"code": "OH", "name": "Ohio", "country": "US", "d_usd": "0.4700", "d_cad": "0.1787", "g_usd": "0.3850", "g_cad": "0.1464", "sd_usd": null, "sg_usd": null}, {"code": "OK", "name": "Oklahoma", "country": "US", "d_usd": "0.1900", "d_cad": "0.0722", "g_usd": "0.1900", "g_cad": "0.0722", "sd_usd": null, "sg_usd": null}, {"code": "ON", "name": "Ontario", "country": "CA", "d_usd": "0.2367", "d_cad": "0.0900", "g_usd": "0.2367", "g_cad": "0.0900", "sd_usd": null, "sg_usd": null}, {"code": "OR", "name": "Oregon", "country": "US", "d_usd": null, "d_cad": null, "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "PA", "name": "Pennsylvania", "country": "US", "d_usd": "0.7410", "d_cad": "0.2818", "g_usd": "0.5760", "g_cad": "0.2190", "sd_usd": null, "sg_usd": null}, {"code": "PE", "name": "Prince Edward Island", "country": "CA", "d_usd": null, "d_cad": null, "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "QC", "name": "Quebec", "country": "CA", "d_usd": "0.3472", "d_cad": "0.1320", "g_usd": "0.3209", "g_cad": "0.1220", "sd_usd": null, "sg_usd": null}, {"code": "RI", "name": "Rhode Island", "country": "US", "d_usd": "0.4000", "d_cad": "0.1521", "g_usd": "0.4000", "g_cad": "0.1521", "sd_usd": null, "sg_usd": null}, {"code": "SK", "name": "Saskatchewan", "country": "CA", "d_usd": "0.3946", "d_cad": "0.1500", "g_usd": "0.3946", "g_cad": "0.1500", "sd_usd": null, "sg_usd": null}, {"code": "SC", "name": "South Carolina", "country": "US", "d_usd": "0.2800", "d_cad": "0.1065", "g_usd": "0.2800", "g_cad": "0.1065", "sd_usd": null, "sg_usd": null}, {"code": "SD", "name": "South Dakota", "country": "US", "d_usd": "0.2800", "d_cad": "0.1065", "g_usd": "0.2800", "g_cad": "0.1065", "sd_usd": null, "sg_usd": null}, {"code": "TN", "name": "Tennessee", "country": "US", "d_usd": "0.2700", "d_cad": "0.1026", "g_usd": "0.2600", "g_cad": "0.0989", "sd_usd": null, "sg_usd": null}, {"code": "TX", "name": "Texas", "country": "US", "d_usd": "0.2000", "d_cad": "0.0760", "g_usd": "0.2000", "g_cad": "0.0760", "sd_usd": null, "sg_usd": null}, {"code": "UT", "name": "Utah", "country": "US", "d_usd": "0.3790", "d_cad": "0.1440", "g_usd": "0.3190", "g_cad": "0.1213", "sd_usd": null, "sg_usd": null}, {"code": "VT", "name": "Vermont", "country": "US", "d_usd": "0.3100", "d_cad": "0.1179", "g_usd": null, "g_cad": null, "sd_usd": null, "sg_usd": null}, {"code": "VA", "name": "Virginia", "country": "US", "d_usd": "0.3360", "d_cad": "0.1278", "g_usd": "0.3260", "g_cad": "0.1239", "sd_usd": "0.1430", "sg_usd": "0.1530"}, {"code": "WA", "name": "Washington", "country": "US", "d_usd": "0.5950", "d_cad": "0.2262", "g_usd": "0.5650", "g_cad": "0.2149", "sd_usd": null, "sg_usd": null}, {"code": "WV", "name": "West Virginia", "country": "US", "d_usd": "0.3720", "d_cad": "0.1415", "g_usd": "0.3720", "g_cad": "0.1415", "sd_usd": null, "sg_usd": null}, {"code": "WI", "name": "Wisconsin", "country": "US", "d_usd": "0.3290", "d_cad": "0.1251", "g_usd": "0.3290", "g_cad": "0.1251", "sd_usd": null, "sg_usd": null}, {"code": "WY", "name": "Wyoming", "country": "US", "d_usd": "0.2400", "d_cad": "0.0912", "g_usd": "0.2400", "g_cad": "0.0912", "sd_usd": null, "sg_usd": null}]}}};
+      let currentQuarter = '4Q2026';
+      let currentFuel = 'diesel';
+      let rows = [
+        { code: 'TX', miles: 2400, fuel: 420 },
+        { code: 'IL', miles: 1650, fuel: 180 },
+        { code: 'KY', miles: 1100, fuel: 110 },
+        { code: 'VA', miles: 950, fuel: 150 }
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      const preAdd = (params.get('add') || '').toUpperCase();
+      if (preAdd && IFTA_DATA.quarters['4Q2026'].jurisdictions.some(j => j.code === preAdd)) {
+        if (!rows.some(r => r.code === preAdd)) rows.unshift({ code: preAdd, miles: 1000, fuel: 120 });
+      }
+
+      function getJMap() {
+        const map = {};
+        IFTA_DATA.quarters[currentQuarter].jurisdictions.forEach(j => map[j.code] = j);
+        return map;
+      }
+
+      function calcAll() {
+        const qObj = IFTA_DATA.quarters[currentQuarter];
+        const jMap = getJMap();
+        let totalMiles = 0, totalFuel = 0;
+        rows.forEach(r => {
+          totalMiles += Math.max(0, Number(r.miles) || 0);
+          totalFuel += Math.max(0, Number(r.fuel) || 0);
+        });
+        const mpg = (totalMiles > 0 && totalFuel > 0) ? Math.round((totalMiles / totalFuel) * 100) / 100 : 0;
+
+        let totalSurch = 0, totalNet = 0, pendingCaCount = 0;
+        const computed = rows.map(r => {
+          const j = jMap[r.code] || qObj.jurisdictions[0];
+          const miles = Math.max(0, Number(r.miles) || 0);
+          const fuel = Math.max(0, Number(r.fuel) || 0);
+          const taxGal = mpg > 0 ? miles / mpg : 0;
+          const netGal = taxGal - fuel;
+          const rawRate = currentFuel === 'diesel' ? j.d_usd : j.g_usd;
+          const rawCad = currentFuel === 'diesel' ? j.d_cad : j.g_cad;
+          const rawSurch = currentFuel === 'diesel' ? j.sd_usd : j.sg_usd;
+
+          const isPendingCa = (currentQuarter === '1Q2027' && j.country === 'CA' && j.code !== 'AB' && rawRate === null);
+          let baseTax = 0, surchTax = 0, rowNet = 0, rateLabel = '';
+          if (isPendingCa) {
+            pendingCaCount++;
+            rateLabel = rawCad ? ('C$' + rawCad + '/L (FX Pending)') : 'N/A (see official IFTA footnotes)';
+          } else if (j.code === 'AB' && rawRate === null) {
+            rateLabel = '$0.0000 (Relief)';
+          } else if (rawRate !== null) {
+            const rateNum = Number(rawRate);
+            const surchNum = rawSurch ? Number(rawSurch) : 0;
+            rateLabel = '$' + rawRate + (surchNum > 0 ? (' (+$' + rawSurch + ')') : '');
+            baseTax = netGal * rateNum;
+            surchTax = taxGal * surchNum;
+            rowNet = baseTax + surchTax;
+            totalSurch += surchTax;
+            totalNet += rowNet;
+          } else {
+            rateLabel = 'N/A';
+          }
+          return { ...r, j, miles, fuel, taxGal, netGal, rateLabel, isPendingCa, surchTax, rowNet };
+        });
+
+        // Banner
+        const fx = qObj.exchange_rate;
+        const fxBanner = document.getElementById('fx-banner');
+        if (fx.status === 'published') {
+          fxBanner.innerHTML = `<strong>${qObj.label}</strong> · Official USD/CAD Exchange Rate: <code>${fx.usd_to_cad} / ${fx.cad_to_usd}</code> · ${currentQuarter === '1Q2027' ? 'IFTA states this matrix is not final until March 2, 2027 · ' : ''}Source: <a href="${qObj.source_url}" target="_blank" rel="noopener">iftach.org ↗</a>`;
+        } else {
+          fxBanner.innerHTML = `<strong>${qObj.label}</strong> · <strong>Pending official IFTA 1Q2027 exchange rate</strong> — US rows calculate in USD/gal; Canadian provinces show official CAD/L only (never estimated).` + (pendingCaCount > 0 ? ` <strong>(${pendingCaCount} Canadian row excluded from USD total.)</strong>` : '');
+        }
+
+        // KPIs
+        document.getElementById('kpi-miles').textContent = totalMiles.toLocaleString('en-US');
+        document.getElementById('kpi-fuel').textContent = totalFuel.toFixed(2);
+        document.getElementById('kpi-mpg').textContent = mpg.toFixed(2);
+        document.getElementById('kpi-surch').textContent = '$' + totalSurch.toFixed(2);
+        const netEl = document.getElementById('kpi-net');
+        netEl.className = 'kpi-val ' + (totalNet > 0.005 ? 'pos' : (totalNet < -0.005 ? 'neg' : ''));
+        netEl.textContent = (totalNet < 0 ? '-$' : '$') + Math.abs(totalNet).toFixed(2);
+
+        // CPM
+        const fCost = Math.max(0, Number(document.getElementById('cpm-fuel-cost').value) || 0);
+        const fixCost = Math.max(0, Number(document.getElementById('cpm-fixed').value) || 0);
+        const varCost = Math.max(0, Number(document.getElementById('cpm-var').value) || 0);
+        const cpmTot = totalMiles > 0 ? (fCost + fixCost + varCost + totalNet) / totalMiles : 0;
+        const cpmFuel = totalMiles > 0 ? fCost / totalMiles : 0;
+        const cpmIfta = totalMiles > 0 ? totalNet / totalMiles : 0;
+        document.getElementById('out-cpm-total').textContent = '$' + cpmTot.toFixed(2) + '/mi';
+        document.getElementById('out-cpm-fuel').textContent = '$' + cpmFuel.toFixed(2) + '/mi';
+        document.getElementById('out-cpm-ifta').textContent = (cpmIfta < 0 ? '-$' : '$') + Math.abs(cpmIfta).toFixed(3) + '/mi';
+
+        return { computed, totalMiles, totalFuel, mpg, totalSurch, totalNet };
+      }
+
+      function renderRows() {
+        const { computed } = calcAll();
+        const jList = IFTA_DATA.quarters[currentQuarter].jurisdictions;
+        const tbody = document.getElementById('rows-body');
+        tbody.innerHTML = computed.map((r, idx) => {
+          const opts = jList.map(j => `<option value="${j.code}" ${j.code === r.code ? 'selected' : ''}>${j.code} — ${j.name}</option>`).join('');
+          const netCell = r.isPendingCa
+            ? '<span style="color:#fde68a;font-size:.8rem;">Excluded - see IFTA footnotes</span>'
+            : ((r.rowNet < 0 ? '-$' : '$') + Math.abs(r.rowNet).toFixed(2));
+          return `<tr>
+            <td><select data-idx="${idx}" class="in-code" aria-label="Jurisdiction">${opts}</select></td>
+            <td><input type="number" data-idx="${idx}" class="in-miles" value="${r.miles}" min="0" step="1" aria-label="Taxable miles"></td>
+            <td><input type="number" data-idx="${idx}" class="in-fuel" value="${r.fuel}" min="0" step="0.1" aria-label="Tax-paid gallons"></td>
+            <td class="mono">${r.rateLabel}</td>
+            <td class="mono">${r.taxGal.toFixed(2)}</td>
+            <td class="mono">${r.netGal.toFixed(2)}</td>
+            <td class="mono">$${r.surchTax.toFixed(2)}</td>
+            <td class="mono"><strong>${netCell}</strong></td>
+            <td><button type="button" class="btn btn-danger btn-del" data-idx="${idx}" aria-label="Remove row">✕</button></td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('.in-code').forEach(el => el.addEventListener('change', e => {
+          rows[Number(e.target.dataset.idx)].code = e.target.value; renderRows();
+        }));
+        tbody.querySelectorAll('.in-miles').forEach(el => el.addEventListener('input', e => {
+          rows[Number(e.target.dataset.idx)].miles = Number(e.target.value) || 0; updateCellsOnly();
+        }));
+        tbody.querySelectorAll('.in-fuel').forEach(el => el.addEventListener('input', e => {
+          rows[Number(e.target.dataset.idx)].fuel = Number(e.target.value) || 0; updateCellsOnly();
+        }));
+        tbody.querySelectorAll('.btn-del').forEach(el => el.addEventListener('click', e => {
+          rows.splice(Number(e.target.dataset.idx), 1); renderRows();
+        }));
+      }
+
+      function updateCellsOnly() {
+        const { computed } = calcAll();
+        const trs = document.querySelectorAll('#rows-body tr');
+        computed.forEach((r, idx) => {
+          if (!trs[idx]) return;
+          const tds = trs[idx].querySelectorAll('td');
+          tds[4].textContent = r.taxGal.toFixed(2);
+          tds[5].textContent = r.netGal.toFixed(2);
+          tds[6].textContent = '$' + r.surchTax.toFixed(2);
+          tds[7].innerHTML = r.isPendingCa
+            ? '<span style="color:#fde68a;font-size:.8rem;">Excluded - see IFTA footnotes</span>'
+            : ('<strong>' + (r.rowNet < 0 ? '-$' : '$') + Math.abs(r.rowNet).toFixed(2) + '</strong>');
+        });
+      }
+
+      function buildCsvString() {
+        const { computed, totalMiles, totalFuel, mpg, totalSurch, totalNet } = calcAll();
+        const lines = [
+          ['Quarter', 'Fuel', 'Jurisdiction', 'Code', 'Miles', 'TaxPaidGallons', 'FleetMPG', 'TaxableGallons', 'NetGallons', 'Rate', 'SurchargeUSD', 'NetTaxUSD'].join(',')
+        ];
+        computed.forEach(r => {
+          const netVal = r.isPendingCa ? (r.j.country === 'CA' && !(r.j.d_cad || r.j.g_cad) ? 'EXCLUDED_SEE_IFTA_FOOTNOTES' : 'PENDING_1Q2027_FX') : r.rowNet.toFixed(2);
+          lines.push([currentQuarter, currentFuel, '"' + r.j.name + '"', r.code, r.miles, r.fuel.toFixed(2), mpg.toFixed(2), r.taxGal.toFixed(2), r.netGal.toFixed(2), '"' + r.rateLabel + '"', r.surchTax.toFixed(2), netVal].join(','));
+        });
+        lines.push(['TOTAL', currentFuel, '"ALL ROWS"', '', totalMiles, totalFuel.toFixed(2), mpg.toFixed(2), '', '', '', totalSurch.toFixed(2), totalNet.toFixed(2)].join(','));
+        return lines.join('\n') + '\n';
+      }
+
+      document.getElementById('btn-csv').addEventListener('click', () => {
+        const csv = buildCsvString();
+        window.__lastExportedCsv = csv;
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ifta-worksheet-${currentQuarter}-${currentFuel}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      document.querySelectorAll('[data-q]').forEach(btn => btn.addEventListener('click', () => {
+        currentQuarter = btn.dataset.q;
+        document.querySelectorAll('[data-q]').forEach(b => b.classList.toggle('active', b === btn));
+        renderRows();
+      }));
+      document.querySelectorAll('[data-f]').forEach(btn => btn.addEventListener('click', () => {
+        currentFuel = btn.dataset.f;
+        document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('active', b === btn));
+        renderRows();
+      }));
+      document.getElementById('btn-add').addEventListener('click', () => {
+        rows.push({ code: 'OH', miles: 500, fuel: 70 }); renderRows();
+      });
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        rows = [{ code: 'TX', miles: 0, fuel: 0 }]; renderRows();
+      });
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        rows = [
+          { code: 'TX', miles: 2400, fuel: 420 },
+          { code: 'IL', miles: 1650, fuel: 180 },
+          { code: 'KY', miles: 1100, fuel: 110 },
+          { code: 'VA', miles: 950, fuel: 150 }
+        ];
+        renderRows();
+      });
+      ['cpm-fuel-cost', 'cpm-fixed', 'cpm-var'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calcAll);
+      });
+
+      renderRows();
+    </script>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-flex">
+<div>
+<strong>IFTA Fuel Tax &amp; Cost-Per-Mile Calculator</strong> · 100% Browser-Local · Official Data from <a href="https://www.iftach.org/taxmatrix4/Taxmatrix.php" rel="noopener" target="_blank">iftach.org</a>
+</div>
+<div>
+<a href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/index.html" rel="noopener" target="_blank">Calculator</a> · <a href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/rates/index.html" rel="noopener" target="_blank">58 Jurisdiction Rates</a> · <a href="https://jess-dev-tools.myshoppex.io" rel="noopener" target="_blank">Jess Dev Tools</a>
+</div>
+</div>
+</footer>
+<script async="" data-goatcounter="https://jessdevtools.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<p class="embed-credit">Free calculator by <a href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/" rel="noopener" target="_blank">Jess Dev Tools</a> · <a href="https://jessjcccc-cloud.github.io/ifta-fuel-tax-calculator/" rel="noopener" target="_blank">Open the full version</a></p></body>
+</html>
