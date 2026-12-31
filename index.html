@@ -331,6 +331,7 @@
         if (!rows.some(r => r.code === preAdd)) rows.unshift({ code: preAdd, miles: 1000, fuel: 120 });
       }
 
+      function fmtUsd(v, d = 2) { const eps = 0.5 * Math.pow(10, -d); const n = !isFinite(v) ? 0 : (Math.abs(v) < eps ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toFixed(d); }
       function getJMap() {
         const map = {};
         IFTA_DATA.quarters[currentQuarter].jurisdictions.forEach(j => map[j.code] = j);
@@ -396,7 +397,7 @@
         document.getElementById('kpi-surch').textContent = '$' + totalSurch.toFixed(2);
         const netEl = document.getElementById('kpi-net');
         netEl.className = 'kpi-val ' + (totalNet > 0.005 ? 'pos' : (totalNet < -0.005 ? 'neg' : ''));
-        netEl.textContent = (totalNet < 0 ? '-$' : '$') + Math.abs(totalNet).toFixed(2);
+        netEl.textContent = fmtUsd(totalNet, 2);
 
         // CPM
         const fCost = Math.max(0, Number(document.getElementById('cpm-fuel-cost').value) || 0);
@@ -407,7 +408,7 @@
         const cpmIfta = totalMiles > 0 ? totalNet / totalMiles : 0;
         document.getElementById('out-cpm-total').textContent = '$' + cpmTot.toFixed(2) + '/mi';
         document.getElementById('out-cpm-fuel').textContent = '$' + cpmFuel.toFixed(2) + '/mi';
-        document.getElementById('out-cpm-ifta').textContent = (cpmIfta < 0 ? '-$' : '$') + Math.abs(cpmIfta).toFixed(3) + '/mi';
+        document.getElementById('out-cpm-ifta').textContent = fmtUsd(cpmIfta, 3) + '/mi';
 
         return { computed, totalMiles, totalFuel, mpg, totalSurch, totalNet };
       }
@@ -420,7 +421,7 @@
           const opts = jList.map(j => `<option value="${j.code}" ${j.code === r.code ? 'selected' : ''}>${j.code} — ${j.name}</option>`).join('');
           const netCell = r.isPendingCa
             ? '<span style="color:#fde68a;font-size:.8rem;">Excluded - see IFTA footnotes</span>'
-            : ((r.rowNet < 0 ? '-$' : '$') + Math.abs(r.rowNet).toFixed(2));
+            : fmtUsd(r.rowNet, 2);
           return `<tr>
             <td><select data-idx="${idx}" class="in-code" aria-label="Jurisdiction">${opts}</select></td>
             <td><input type="number" data-idx="${idx}" class="in-miles" value="${r.miles}" min="0" step="1" aria-label="Taxable miles"></td>
@@ -438,10 +439,10 @@
           rows[Number(e.target.dataset.idx)].code = e.target.value; renderRows();
         }));
         tbody.querySelectorAll('.in-miles').forEach(el => el.addEventListener('input', e => {
-          rows[Number(e.target.dataset.idx)].miles = Number(e.target.value) || 0; updateCellsOnly();
+          rows[Number(e.target.dataset.idx)].miles = Math.max(0, Number(e.target.value) || 0); updateCellsOnly();
         }));
         tbody.querySelectorAll('.in-fuel').forEach(el => el.addEventListener('input', e => {
-          rows[Number(e.target.dataset.idx)].fuel = Number(e.target.value) || 0; updateCellsOnly();
+          rows[Number(e.target.dataset.idx)].fuel = Math.max(0, Number(e.target.value) || 0); updateCellsOnly();
         }));
         tbody.querySelectorAll('.btn-del').forEach(el => el.addEventListener('click', e => {
           rows.splice(Number(e.target.dataset.idx), 1); renderRows();
@@ -459,7 +460,7 @@
           tds[6].textContent = '$' + r.surchTax.toFixed(2);
           tds[7].innerHTML = r.isPendingCa
             ? '<span style="color:#fde68a;font-size:.8rem;">Excluded - see IFTA footnotes</span>'
-            : ('<strong>' + (r.rowNet < 0 ? '-$' : '$') + Math.abs(r.rowNet).toFixed(2) + '</strong>');
+            : ('<strong>' + fmtUsd(r.rowNet, 2) + '</strong>');
         });
       }
 
